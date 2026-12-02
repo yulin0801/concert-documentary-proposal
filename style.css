@@ -161,28 +161,40 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .production-credit .video-address { grid-column: 1 / -1; }
 .production-credit .video-address code { font-size: .875rem; }
 .fan-view {
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.22fr);
-  grid-template-areas: "heading heading" "slide observations";
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .95fr);
+  grid-template-areas: "heading heading" "examples slide";
   gap: clamp(18px, 2.5vw, 36px) clamp(24px, 3.5vw, 52px);
   scroll-margin-top: 1.25rem;
 }
 .fan-heading { grid-area: heading; }
 .fan-heading h2 span { display: inline; }
+.fan-heading p { max-width: 45em; }
 .exchange-slide { grid-area: slide; min-width: 0; }
 .exchange-slide img {
   display: block; width: 100%; height: auto;
   border: 1px solid #d8c9cf; box-shadow: 4px 5px 0 #efdce5;
 }
 .exchange-slide figcaption { margin: .9rem 0 0; font-size: 1rem; line-height: 1.65; color: #514450; }
-.fan-observations { grid-area: observations; color: #514450; font-size: 1rem; line-height: 1.85; }
-.fan-observations p + p { margin-top: .75rem; }
+.fan-examples {
+  grid-area: examples; width: 100%; align-self: start;
+  border-collapse: collapse; text-align: left; color: #514450; line-height: 1.7;
+}
+.fan-examples caption {
+  padding-bottom: .55rem; text-align: left; border-bottom: 2px solid var(--plum);
+  color: var(--plum); font-size: 1.125rem; font-weight: 700;
+}
+.fan-examples th, .fan-examples td {
+  padding: .65rem .75rem .65rem 0; vertical-align: top; border-bottom: 1px solid #e2d5dc;
+}
+.fan-examples th { min-width: 5.4em; color: var(--plum); }
+.fan-examples td { padding-right: 0; }
 @media (max-width: 800px) {
   .notes { grid-template-columns: 1fr 1fr; gap: 22px 0; }
   .notes li:nth-child(odd) { border-left: 0; padding-left: 0; }
   .notes li:nth-child(even) { padding-right: 0; }
   .outline { grid-template-columns: 1fr; gap: 21px; }
   .dit { grid-template-areas: "heading" "logs" "film"; gap: 18px; }
-  .fan-view { grid-template-areas: "heading" "observations" "slide"; }
+  .fan-view { grid-template-areas: "heading" "examples" "slide"; }
   .production-credit { max-width: 26rem; }
   .outline-copy h2 span { display: inline; }
   .outline-copy p { max-width: none; margin-top: .5rem; }
