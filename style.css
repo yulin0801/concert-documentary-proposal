@@ -162,7 +162,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .production-credit .video-address code { font-size: .875rem; }
 .fan-view {
   grid-template-columns: minmax(0, 1.22fr) minmax(0, .95fr);
-  grid-template-areas: "heading heading" "examples slide";
+  grid-template-areas: "heading slide" "examples examples";
   gap: clamp(18px, 2.5vw, 36px) clamp(24px, 3.5vw, 52px);
   scroll-margin-top: 1.25rem;
 }
@@ -186,8 +186,13 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .fan-examples th, .fan-examples td {
   padding: .65rem .75rem .65rem 0; vertical-align: top; border-bottom: 1px solid #e2d5dc;
 }
-.fan-examples th { min-width: 5.4em; color: var(--plum); }
-.fan-examples td { padding-right: 0; }
+.fan-examples { table-layout: fixed; }
+.fan-examples th { color: var(--plum); }
+.fan-examples thead th:first-child { width: 5.25rem; }
+.fan-examples th:last-child, .fan-examples td:last-child { padding-right: 0; }
+.fan-examples td p + p { margin-top: .32rem; }
+.fan-example-person { display: none; }
+.fan-examples td strong { color: var(--plum); }
 @media (max-width: 800px) {
   .notes { grid-template-columns: 1fr 1fr; gap: 22px 0; }
   .notes li:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -223,6 +228,17 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   .outline { border-top: 0; margin-top: 32px; padding-top: 0; }
   .dit { border-top: 1px solid #30222c; padding-top: 24px; }
   .fan-view { border-top: 1px solid #30222c; padding-top: 24px; }
+  .fan-examples thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .fan-examples tbody, .fan-examples tr, .fan-examples th[scope="row"] { display: block; }
+  .fan-examples tbody tr { padding: .65rem 0; border-bottom: 1px solid #e2d5dc; }
+  .fan-examples th[scope="row"] { padding: 0 0 .3rem; border: 0; }
+  .fan-examples td {
+    display: grid; grid-template-columns: 4.4em minmax(0, 1fr);
+    gap: .5rem; padding: .25rem 0; border: 0;
+  }
+  .fan-example-person { display: block; color: var(--plum); font-weight: 600; }
   .interview-directions dl > div { grid-template-columns: 1fr; gap: .2rem; padding: .8rem 0; }
   .work-items { grid-template-columns: 1fr; margin-top: 1.25rem; }
   .work-item + .work-item { border-top: 1px solid #deced7; padding-top: 1rem; }
