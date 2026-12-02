@@ -302,6 +302,22 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   gap: clamp(20px, 3.5vw, 54px);
 }
 .study-layout h4 { color: var(--plum); margin: 0 0 .6rem; font-size: 1rem; }
+.study-records { display: grid; gap: 16px; }
+.study-stack {
+  display: block; position: relative; isolation: isolate; overflow: hidden;
+  aspect-ratio: 1.9; border: 1px solid #43343e;
+  background: radial-gradient(ellipse at 50% 45%, #51404c, #2b232a 75%);
+}
+.study-sheet {
+  position: absolute; width: 29%; height: auto; top: 10%;
+  border: 1px solid #e4d6df; background: #fffdfd;
+  box-shadow: 0 8px 14px #160f16a6;
+}
+.study-sheet-front { left: 35.5%; z-index: 5; transform: rotate(-2deg); }
+.study-sheet-back-left { left: 20%; top: 14%; z-index: 1; transform: rotate(-15deg); }
+.study-sheet-left { left: 28%; top: 11%; z-index: 3; transform: rotate(-8deg); }
+.study-sheet-right { left: 44%; top: 11%; z-index: 4; transform: rotate(7deg); }
+.study-sheet-back-right { left: 51%; top: 15%; z-index: 2; transform: rotate(15deg); }
 .study-reel { display: grid; gap: 8px; }
 .film-strip {
   display: block; background: #231e24; padding: 10px 9px;
