@@ -253,33 +253,90 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .field-adjustment h2 { font-size: 1.2rem; color: var(--plum); }
 .field-adjustment p, .camera-evidence p { color: #514450; line-height: 1.75; }
 .camera-basics {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas: "heading feature" "portfolio study";
-  gap: clamp(24px, 3.3vw, 48px); scroll-margin-top: 1.25rem;
+  display: block;
+  scroll-margin-top: 1.25rem;
 }
-.camera-heading { grid-area: heading; }
+.camera-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
 .camera-heading h2 span { display: inline; }
 .camera-heading p { max-width: 34em; }
-.camera-feature { grid-area: feature; }
-.camera-basics img { display: block; width: 100%; height: auto; border: 1px solid #ded0d8; }
-.camera-basics figcaption { color: #654657; font-size: .9rem; margin-top: .45rem; }
-.camera-portfolio { grid-area: portfolio; }
-.camera-study { grid-area: study; }
-.camera-evidence { min-width: 0; border-top: 2px solid var(--plum); padding-top: .75rem; }
-.camera-evidence h3 { font-size: 1.15rem; color: var(--plum); margin: 0 0 .35rem; }
-.camera-evidence figure, .camera-photo-pair { margin-top: .85rem; }
-.camera-photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-.camera-photo-pair figure { margin-top: 0; }
+.camera-feature img {
+  display: block; width: 100%; height: auto; aspect-ratio: 2 / 1;
+  object-fit: cover; border: 1px solid #ded0d8;
+}
+.camera-project {
+  margin-top: clamp(28px, 4.8vw, 68px);
+  padding-top: clamp(16px, 2.1vw, 28px);
+  border-top: 2px solid var(--plum);
+}
+.camera-project-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: .45rem 1.1rem; margin-bottom: 1rem;
+}
+.camera-project-heading h3 {
+  margin: 0 0 .25rem; font-size: clamp(1.35rem, 2.5vw, 2.05rem);
+  line-height: 1.35;
+}
+.camera-project-heading p { color: #514450; }
+.camera-project-meta { color: #654657; font-size: .875rem; }
+.photo-contact {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px; padding: 11px;
+  background: #292127; border: 1px solid #362831;
+}
+.photo-contact a { display: block; min-width: 0; background: #211a20; }
+.photo-contact img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+.camera-basics a[data-camera-preview] { cursor: zoom-in; }
+.camera-basics a[data-camera-preview]:focus-visible {
+  outline: 2px solid #d7679b; outline-offset: 2px;
+}
+.study-layout {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(20px, 3.5vw, 54px);
+}
+.study-layout h4 { color: var(--plum); margin: 0 0 .6rem; font-size: 1rem; }
+.study-reel { display: grid; gap: 8px; }
+.film-strip {
+  display: block; background: #231e24; padding: 10px 9px;
+  position: relative; overflow: hidden;
+}
+.film-strip::before, .film-strip::after {
+  content: ""; position: absolute; inset-inline: 9px; height: 4px;
+  background: repeating-linear-gradient(90deg, #f4e8ee 0 5px, transparent 5px 14px);
+}
+.film-strip::before { top: 3px; }
+.film-strip::after { bottom: 3px; }
+.film-strip img, .study-detail img { display: block; width: 100%; height: auto; }
+.study-detail { padding: 10px; background: white; border: 1px solid #ded0d8; }
+.camera-dialog {
+  max-width: min(94vw, 1200px); max-height: 94dvh; margin: auto;
+  border: 1px solid #6d5260; border-radius: 4px; padding: 10px;
+  background: #211527; color: white;
+}
+.camera-dialog::backdrop { background: #211527d9; }
+.camera-dialog form { display: flex; justify-content: end; margin: 0 0 8px; }
+.camera-dialog button {
+  font: inherit; cursor: pointer; padding: .25rem .75rem;
+  border-radius: 3px; border: 1px solid #bc95a7; background: #3a2736; color: white;
+}
+.camera-dialog img { display: block; max-width: 100%; max-height: 81dvh; object-fit: contain; }
 @media (max-width: 800px) {
-  .camera-basics {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "heading" "feature" "portfolio" "study";
-  }
+  .camera-intro, .study-layout { grid-template-columns: minmax(0, 1fr); }
+  .photo-contact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 580px) {
   .field-adjustment { grid-template-columns: minmax(0, 1fr); gap: .3rem; padding: .75rem .9rem; }
   .camera-basics { border-top: 1px solid #30222c; padding-top: 24px; }
+  .photo-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media print { .camera-dialog { display: none; } }
 .proposal-footer {
   display: flex;
   justify-content: center;
